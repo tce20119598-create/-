@@ -1,0 +1,6 @@
+{
+  "name": "Gorongi Run (고롱이 런)",
+  "description": "A cute, polished 2D 3-lane endless runner starring Gorongi and friends, preserving the original character artwork and pastel sticker world.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

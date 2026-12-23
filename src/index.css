@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Jua", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", "Jua", system-ui, sans-serif;
+  --color-cocoa: #5c4033;
+  --color-cocoa-soft: #7b5d4e;
+  --color-sky-pastel: #e6f4f7;
+  --color-sky-star: #cdebf2;
+  --color-teal-logo: #46848c;
+  --color-cream-body: #f2f8d4;
+  --color-grass-soft: #dceec9;
+  --color-clover: #9ec977;
+  --color-peach: #f4a7a7;
+  --color-peach-soft: #fbe0e0;
+  --color-butter: #fff8e7;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #e6f4f7;
+    color: #5c4033;
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.sticker-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px dashed #c6dfe6;
+  box-shadow: 0 8px 0 rgba(92, 64, 51, 0.08), 0 14px 28px rgba(70, 132, 140, 0.14);
+}
+
+.sticker-btn {
+  border: 3px solid #5c4033;
+  box-shadow: 0 4px 0 #5c4033;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+  touch-action: manipulation;
+}
+
+.sticker-btn:active {
+  transform: translateY(3px) scale(0.98);
+  box-shadow: 0 1px 0 #5c4033;
+}
+
+.sticker-btn-soft {
+  border: 2.5px solid #5c4033;
+  box-shadow: 0 3px 0 #5c4033;
+  transition: transform 80ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 80ms cubic-bezier(0.16, 1, 0.3, 1);
+  touch-action: manipulation;
+}
+
+.sticker-btn-soft:active {
+  transform: translateY(2px) scale(0.96);
+  box-shadow: 0 1px 0 #5c4033;
+}
+
+.outline-text {
+  text-shadow:
+    -2px -2px 0 #fff,
+     2px -2px 0 #fff,
+    -2px  2px 0 #fff,
+     2px  2px 0 #fff,
+     0px  3px 0 rgba(92, 64, 51, 0.18);
+}
+
+.outline-text-sm {
+  text-shadow:
+    -1.5px -1.5px 0 #fff,
+     1.5px -1.5px 0 #fff,
+    -1.5px  1.5px 0 #fff,
+     1.5px  1.5px 0 #fff;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+@keyframes bobGentle {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50% { transform: translateY(-5px) scale(0.98, 1.03); }
+}
+
+@keyframes popBounce {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(1.16, 0.86); }
+  55% { transform: scale(0.93, 1.1) translateY(-10px); }
+  80% { transform: scale(1.04, 0.96); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes starDrift {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(8deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes fadeSlideUp {
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-bob-gentle {
+  animation: bobGentle 2s ease-in-out infinite;
+}
+
+.animate-pop-bounce {
+  animation: popBounce 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-star-drift {
+  animation: starDrift 5.2s ease-in-out infinite;
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sky-star-bg {
+  background-color: #e6f4f7;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(255, 255, 255, 0.38) 0%, transparent 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-bob-gentle,
+  .animate-star-drift {
+    animation: none;
+  }
+}
